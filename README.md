@@ -1,6 +1,8 @@
 # Realism Formula
 
-A prompt toolkit for generating hyper-realistic AI images of human body parts using **nano-banana-2**, upscaled with **Magnific AI**, and animated with **Kling 2.6**.
+A prompt library and CLI tool for generating hyper-realistic AI images of human skin / body parts.
+
+**Full pipeline:** InVideo → Agents & Models → nano-banana-2 → Magnific AI → TakeOne Pro → Kling 2.6
 
 ---
 
@@ -10,14 +12,14 @@ A prompt toolkit for generating hyper-realistic AI images of human body parts us
 realism-formula/
 ├── README.md
 ├── prompts/
-│   ├── master_template.json   # Template with placeholder fields
+│   ├── master_template.json   # Reusable template with [BODY_PART], [SKIN_TONE], [IMPERFECTION] placeholders
 │   ├── ear.json
 │   ├── forehead.json
 │   ├── lips.json
 │   ├── eye.json
 │   ├── neck_tattoo.json
 │   └── bandaid.json
-├── generate_prompt.py         # Interactive CLI prompt builder
+├── generate_prompt.py         # Interactive CLI — builds ready-to-paste JSON prompts
 ├── requirements.txt
 └── .gitignore
 ```
@@ -26,83 +28,108 @@ realism-formula/
 
 ## Full Workflow
 
-### Step 1 — InVideo AI (Optional base video/image)
-Use InVideo AI to generate a base video or rough image as a visual reference or starting point. Export at highest quality available.
+### Step 1 — InVideo AI
+Generate a source video or rough reference image. Export at the highest available quality.
 
-### Step 2 — nano-banana-2 (Hyper-realistic still)
-Use the JSON prompts in `prompts/` (or generate a custom one) as your input to nano-banana-2.
+### Step 2 — Agents & Models
+Use AI agents or model pipelines to refine, composite, or prepare the reference before image generation.
 
-Key prompt principles:
-- Always specify **4K ultra-detailed**
-- Include camera specs (Canon EOS R5, 100mm macro)
-- List specific skin imperfections for realism (pores, fine lines, hairs)
-- Use the provided **negative prompts** to avoid plastic/AI-looking skin
+### Step 3 — nano-banana-2 (Image Generation)
+Use a prompt from `prompts/` (or generate one with the CLI) as input to **nano-banana-2**.
 
-### Step 3 — Magnific AI (4x Upscale)
-Upload the nano-banana-2 output to Magnific AI with these settings:
+Core prompt principles used across all presets:
+- **Extreme macro** framing — skin fills 85% of the frame
+- **Medium format film** language — forces optical realism over digital sharpness
+- **Raking side-top light at 45°** — makes every pore cast its own micro-shadow
+- **Explicit micro-detail list** — pore depth, vellus fuzz, sebum sheen, subsurface color, micro-wrinkles
+- **Film grain + lifted blacks** — shadow detail preserved inside pores
+- Always use the **negative prompt** to block airbrushed, smooth, or plastic-looking output
+
+### Step 4 — Magnific AI (Upscaling)
+
+Upload the nano-banana-2 output with these exact settings:
 
 | Setting | Value |
 |---|---|
-| Scale | 4x |
-| Mode | Photo |
-| Creativity | 0.3 |
-| HDR | 0.5 |
-| Resemblance | 0.9 |
-| Fractality | 0.5 |
+| Preset | Low |
+| Scale | 2x |
+| Creativity | -3 |
+| HDR | 0 |
+| Resemblance | 3 |
+| Fractality | 0 |
+| Upscale prompt | `Add micro pores, micro hairs and sharp skin texture.` |
 
-> Tip: Keep **Resemblance** high (0.85–0.95) to preserve the original image. Raise **Creativity** slightly (0.35–0.45) for skin texture enhancement.
+> Keep **Resemblance at 3** and **Creativity at -3** — this preserves the original image while sharpening physical micro-detail without hallucinating new features.
 
-### Step 4 — Kling 2.6 (Animation)
-Import your Magnific-upscaled image into **Kling 2.6** for subtle, lifelike animation. Recommended motion prompts:
+### Step 5 — TakeOne Pro (Optional)
+Color grade, retouch, or composite the upscaled still as needed before animation.
 
-- **Ear**: gentle touch, fabric brushing across ear
-- **Forehead**: bead of sweat forming, serum being applied
-- **Lips**: subtle breathing, slight parting, product application
-- **Eye**: slow blink, eye movement, tear forming
-- **Neck tattoo**: slow neck turn, pulse visible under skin
-- **Bandaid**: slow bandaid peel, application motion
+### Step 6 — Kling 2.6 (Animation)
+Import the Magnific-upscaled image into **Kling 2.6** for subtle, lifelike motion. Keep movements micro-scale — they read as more real than large gestures.
 
----
-
-## Quick Start — Prompt Generator
-
-```bash
-python generate_prompt.py
-```
-
-The interactive CLI will ask you:
-1. **Body part** — ear, forehead, lips, eye, neck tattoo, bandaid, or custom
-2. **Skin tone** — fair, light, medium, olive, tan, dark, deep
-3. **Imperfection / skin detail** — pores, wrinkles, freckles, stubble, etc.
-
-It outputs a ready-to-use JSON prompt and optionally saves it to a file.
+Suggested motion prompts per body part:
+- **Ear** — fabric brushing across ear, gentle touch
+- **Forehead** — bead of sweat forming, slow muscle tension
+- **Lips** — subtle breathing exhale, slight parting
+- **Eye** — slow blink, micro eye movement
+- **Neck tattoo** — slow neck turn, pulse visible under skin
+- **Bandaid** — slow bandaid peel, application press
 
 ---
 
 ## Prompt Files
 
-### master_template.json
-Contains placeholder fields `{BODY_PART}`, `{SKIN_TONE}`, and `{IMPERFECTION}` for manual customization.
+### `prompts/master_template.json`
+Contains three substitution placeholders:
+- `[BODY_PART]` — anatomical region (e.g. ear, cheek, forehead, knuckles, neck, collarbone)
+- `[SKIN_TONE]` — descriptive tone (e.g. deep brown-black, warm medium brown, pale with pink undertones)
+- `[IMPERFECTION]` — specific physical detail (e.g. raised mole 4mm, healed scar 15mm, freckle cluster, none)
 
 ### Body Part Presets
-Each preset JSON file contains:
+
+Each preset JSON contains:
 - `model` — `nano-banana-2`
+- `resolution` — `4K`
+- `subject` — `body_part`, `skin_tone`, `imperfections[]`
 - `prompt` — full optimized prompt string
-- `negative_prompt` — what to exclude
-- `parameters` — steps, CFG scale, sampler
-- `magnific_upscale` — recommended Magnific settings
-- `notes` — usage tips and animation ideas
+- `negative_prompt` — exclusion list
+- `upscale` — Magnific AI settings (tool, preset, scale, creativity, hdr, resemblance, fractality, upscale_prompt)
+
+| File | Subject | Skin Tone |
+|---|---|---|
+| `ear.json` | Right ear with diamond stud | Warm medium brown |
+| `forehead.json` | Forehead hairline to brows | Warm medium brown |
+| `lips.json` | Lips and chin | Pale beige / pink undertones |
+| `eye.json` | Single eye close-up | Deep brown-black / olive-green cast |
+| `neck_tattoo.json` | Neck with "PUKE" tattoo | Deep brown-black |
+| `bandaid.json` | Pinky finger with fabric bandaid | Deep brown-black |
 
 ---
 
-## Tips for Maximum Realism
+## CLI Usage
 
-1. **Lighting matters** — specify soft, directional, or natural light in prompts
-2. **Camera specs** — macro lens specs trick the model into fine-detail mode
-3. **Name the imperfections** — "sebaceous filaments", "vellus hair", "sclera blood vessels" force micro-detail
-4. **Negative prompts** — always exclude `plastic skin`, `airbrushed`, `smooth skin`
-5. **Magnific Resemblance** — keep at 0.85+ to avoid the upscaler hallucinating new features
-6. **Kling motion** — subtle is better; micro-movements read as more real than large gestures
+```bash
+python generate_prompt.py
+```
+
+The CLI will:
+1. Show available presets (ear, forehead, lips, eye, neck_tattoo, bandaid) plus a **custom** option
+2. For **presets** — load the preset JSON and let you override body_part, skin_tone, or imperfections (press Enter to keep defaults)
+3. For **custom** — load `master_template.json`, prompt you for body_part, skin_tone, and imperfections, and substitute the placeholders
+4. Print the final ready-to-paste JSON prompt
+5. Optionally save it to a `.json` file
+
+No pip dependencies — standard library only.
+
+---
+
+## Tips
+
+1. **Raking light** is the single most important realism lever — don't remove it from prompts
+2. **"Uncomfortably real — a dermatological study shot by a cinematographer"** — keep this closing line in every prompt
+3. **Magnific Resemblance = 3** — critical; prevents the upscaler from drifting from the source image
+4. **Kling motion duration** — 3–5 seconds of micro-motion outperforms 10 seconds of obvious movement
+5. **Imperfections list** — the more specific the physical descriptor (size, shape, location), the more accurate the render
 
 ---
 

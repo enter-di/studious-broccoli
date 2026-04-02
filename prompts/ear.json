@@ -1,22 +1,21 @@
 {
   "model": "nano-banana-2",
-  "body_part": "ear",
-  "prompt": "Hyper-realistic extreme close-up photograph of a human ear, natural skin tone, 4K ultra-detailed, soft natural side lighting, shot on Canon EOS R5 with 100mm macro lens, visible skin texture with fine pores, tiny hairs along the ear lobe and helix, subtle skin discoloration, slight cartilage definition, photorealistic, cinematic",
-  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, smooth skin, airbrushed, overly edited, fake, unrealistic, blurry, low quality, watermark, text, signature, jewelry, earring",
-  "parameters": {
-    "width": 1024,
-    "height": 1024,
-    "steps": 50,
-    "cfg_scale": 7.5,
-    "sampler": "DPM++ 2M Karras"
+  "resolution": "4K",
+  "subject": {
+    "body_part": "right ear with round diamond stud earring",
+    "skin_tone": "warm medium brown",
+    "imperfections": ["round brilliant-cut diamond stud in platinum setting on earlobe", "goatee stubble on jawline below ear", "buzz cut stubble at hairline above ear", "visible ear cartilage folds"]
   },
-  "magnific_upscale": {
-    "scale": 4,
-    "mode": "photo",
-    "creativity": 0.3,
-    "hdr": 0.5,
-    "resemblance": 0.9,
-    "fractality": 0.5
-  },
-  "notes": "Best used for ASMR-style close-up content or medical/educational visuals. Pair with Kling 2.6 for gentle ear-touching animation."
+  "prompt": "Extreme macro photograph of right ear with round diamond stud earring. Warm medium brown skin. Full ear in profile filling frame — helix, antihelix, tragus, concha, and earlobe all visible, round brilliant-cut diamond stud earring in platinum four-prong setting on earlobe catching light, buzz cut stubble visible at hairline above ear, goatee stubble on jawline below and in front of ear, sage-green blurred background. Photorealistic, shot on medium format film. Raking side-top light at 45 degrees reveals every pore as a 3D crater with its own micro-shadow. Shallow depth of field — critical sharpness in the center, gentle optical falloff at edges. Visible: individual pore openings with depth, vellus peach fuzz catching sidelight, natural sebum sheen (uneven, concentrated on convex surfaces), subsurface color variation (veins, capillary flush, melanin gradients), micro-wrinkles between major features. Round brilliant-cut diamond stud in platinum setting on earlobe rendered with full physical accuracy — casting micro-shadow, distinct texture from surrounding skin. Skin fills 85% of frame. Fine organic film grain throughout. Zero digital sharpening — all sharpness is optical. Lifted blacks — shadow detail preserved inside every pore. Soft highlight rolloff — specular sheen never clips. No makeup, no retouching, no smoothing, no filters. The skin must look uncomfortably real — a dermatological study shot by a cinematographer.",
+  "negative_prompt": "airbrushed, smooth skin, uniform tone, beauty lighting, ring light, porcelain, digital sharpening halos, symmetrical pore patterns, CGI, plastic, silicone, flat lighting, text, logos, watermarks",
+  "upscale": {
+    "tool": "Magnific AI",
+    "preset": "Low",
+    "scale": "2x",
+    "creativity": -3,
+    "hdr": 0,
+    "resemblance": 3,
+    "fractality": 0,
+    "upscale_prompt": "Add micro pores, micro hairs and sharp skin texture."
+  }
 }

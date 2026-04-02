@@ -1,25 +1,21 @@
 {
   "model": "nano-banana-2",
-  "prompt": "Hyper-realistic close-up photograph of a {BODY_PART} with {SKIN_TONE} skin tone, showing {IMPERFECTION}, 4K ultra-detailed, natural studio lighting, shot on Canon EOS R5 with 100mm macro lens, photorealistic skin texture with visible pores, fine hairs, and subtle color variation, cinematic depth of field",
-  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, smooth skin, airbrushed, overly edited, makeup, fake, unrealistic, blurry, low quality, watermark, text, signature",
-  "parameters": {
-    "width": 1024,
-    "height": 1024,
-    "steps": 50,
-    "cfg_scale": 7.5,
-    "sampler": "DPM++ 2M Karras"
+  "resolution": "4K",
+  "subject": {
+    "body_part": "[BODY_PART — e.g. ear / cheek / forehead / knuckles / neck / collarbone]",
+    "skin_tone": "[SKIN_TONE — e.g. deep brown-black / warm medium brown / olive-tan / light beige-pink / pale with pink undertones]",
+    "imperfections": ["[IMPERFECTION — e.g. raised mole 4mm / healed scar 15mm / freckle cluster / keloid / acne scarring / none]"]
   },
-  "magnific_upscale": {
-    "scale": 4,
-    "mode": "photo",
-    "creativity": 0.3,
-    "hdr": 0.5,
-    "resemblance": 0.9,
-    "fractality": 0.5
-  },
-  "placeholders": {
-    "BODY_PART": "e.g. ear, forehead, lips, eye, neck, arm",
-    "SKIN_TONE": "e.g. fair, medium, olive, tan, dark, deep",
-    "IMPERFECTION": "e.g. fine wrinkles, pores, freckles, stubble, dry skin, texture"
+  "prompt": "Extreme macro photograph of [BODY_PART]. [SKIN_TONE] skin. Photorealistic, shot on medium format film. Raking side-top light at 45 degrees reveals every pore as a 3D crater with its own micro-shadow. Shallow depth of field — critical sharpness in the center, gentle optical falloff at edges. Visible: individual pore openings with depth, vellus peach fuzz catching sidelight, natural sebum sheen (uneven, concentrated on convex surfaces), subsurface color variation (veins, capillary flush, melanin gradients), micro-wrinkles between major features. [IMPERFECTION] rendered with full physical accuracy — casting micro-shadow, distinct texture from surrounding skin. Skin fills 85% of frame. Fine organic film grain throughout. Zero digital sharpening — all sharpness is optical. Lifted blacks — shadow detail preserved inside every pore. Soft highlight rolloff — specular sheen never clips. No makeup, no retouching, no smoothing, no filters. The skin must look uncomfortably real — a dermatological study shot by a cinematographer.",
+  "negative_prompt": "airbrushed, smooth skin, uniform tone, beauty lighting, ring light, porcelain, digital sharpening halos, symmetrical pore patterns, CGI, plastic, silicone, flat lighting, text, logos, watermarks",
+  "upscale": {
+    "tool": "Magnific AI",
+    "preset": "Low",
+    "scale": "2x",
+    "creativity": -3,
+    "hdr": 0,
+    "resemblance": 3,
+    "fractality": 0,
+    "upscale_prompt": "Add micro pores, micro hairs and sharp skin texture."
   }
 }

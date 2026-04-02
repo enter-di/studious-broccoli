@@ -1,168 +1,127 @@
 #!/usr/bin/env python3
 """
 Realism Formula - Interactive Prompt Generator
-Generates ready-to-use JSON prompts for nano-banana-2 model with Magnific upscale settings.
+Loads master_template.json, substitutes BODY_PART, SKIN_TONE, and IMPERFECTION,
+and prints a ready-to-paste JSON prompt for nano-banana-2 + Magnific AI.
 """
 
 import json
 import os
 
-BODY_PARTS = ["ear", "forehead", "lips", "eye", "neck_tattoo", "bandaid", "custom"]
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+MASTER_TEMPLATE_PATH = os.path.join(SCRIPT_DIR, "prompts", "master_template.json")
+PRESETS_DIR = os.path.join(SCRIPT_DIR, "prompts")
 
-SKIN_TONES = [
-    "fair",
-    "light",
-    "medium",
-    "olive",
-    "tan",
-    "dark",
-    "deep",
-]
-
-IMPERFECTIONS = [
-    "fine wrinkles and expression lines",
-    "visible pores and sebaceous filaments",
-    "freckles and sun spots",
-    "stubble and fine hairs",
-    "dry flaky skin patches",
-    "oily skin texture",
-    "acne and blemishes",
-    "redness and skin discoloration",
-    "under-eye circles and puffiness",
-    "stretch marks",
-    "custom",
-]
-
-TEMPLATE = {
-    "model": "nano-banana-2",
-    "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 50,
-        "cfg_scale": 7.5,
-        "sampler": "DPM++ 2M Karras",
-    },
-    "magnific_upscale": {
-        "scale": 4,
-        "mode": "photo",
-        "creativity": 0.3,
-        "hdr": 0.5,
-        "resemblance": 0.9,
-        "fractality": 0.5,
-    },
-}
+PRESET_NAMES = ["ear", "forehead", "lips", "eye", "neck_tattoo", "bandaid"]
 
 
-def choose_from_list(options, prompt_text):
-    print(f"\n{prompt_text}")
-    for i, option in enumerate(options, 1):
-        print(f"  {i}. {option}")
-    while True:
-        try:
-            choice = int(input("Enter number: ").strip())
-            if 1 <= choice <= len(options):
-                return options[choice - 1]
-            print(f"Please enter a number between 1 and {len(options)}.")
-        except ValueError:
-            print("Please enter a valid number.")
+def load_json(path):
+    with open(path) as f:
+        return json.load(f)
 
 
-def load_preset(body_part):
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    preset_path = os.path.join(script_dir, "prompts", f"{body_part}.json")
-    if os.path.exists(preset_path):
-        with open(preset_path) as f:
-            return json.load(f)
-    return None
-
-
-def build_prompt(body_part, skin_tone, imperfection):
-    preset = load_preset(body_part)
-    if preset and body_part != "custom":
-        # Inject skin tone and imperfection into preset prompt
-        base_prompt = preset.get("prompt", "")
-        # Replace generic skin tone mention if present, otherwise append
-        if "natural skin tone" in base_prompt:
-            base_prompt = base_prompt.replace("natural skin tone", f"{skin_tone} skin tone")
-        else:
-            base_prompt = base_prompt.rstrip(", ") + f", {skin_tone} skin tone"
-
-        if imperfection and imperfection != "none":
-            base_prompt = base_prompt.rstrip(", ") + f", featuring {imperfection}"
-
-        result = dict(TEMPLATE)
-        result["body_part"] = body_part
-        result["prompt"] = base_prompt
-        result["negative_prompt"] = preset.get("negative_prompt", "")
-        result["parameters"] = dict(TEMPLATE["parameters"])
-        result["magnific_upscale"] = dict(TEMPLATE["magnific_upscale"])
-        if "notes" in preset:
-            result["notes"] = preset["notes"]
-        return result
-
-    # Custom / fallback
-    prompt = (
-        f"Hyper-realistic close-up photograph of a human {body_part} with {skin_tone} skin tone, "
-        f"showing {imperfection}, 4K ultra-detailed, natural studio lighting, "
-        f"shot on Canon EOS R5 with 100mm macro lens, photorealistic skin texture with visible pores, "
-        f"fine hairs, and subtle color variation, cinematic depth of field"
-    )
-    negative_prompt = (
-        "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, "
-        "smooth skin, airbrushed, overly edited, makeup, fake, unrealistic, blurry, "
-        "low quality, watermark, text, signature"
-    )
-    result = dict(TEMPLATE)
-    result["body_part"] = body_part
-    result["prompt"] = prompt
-    result["negative_prompt"] = negative_prompt
-    result["parameters"] = dict(TEMPLATE["parameters"])
-    result["magnific_upscale"] = dict(TEMPLATE["magnific_upscale"])
-    return result
+def ask(question, default=None):
+    suffix = f" [{default}]" if default else ""
+    value = input(f"{question}{suffix}: ").strip()
+    return value if value else default
 
 
 def main():
     print("=" * 60)
-    print("  REALISM FORMULA - Prompt Generator")
-    print("  nano-banana-2 + Magnific AI + Kling 2.6")
+    print("  REALISM FORMULA — Prompt Generator")
+    print("  nano-banana-2  →  Magnific AI  →  Kling 2.6")
     print("=" * 60)
 
-    # Body part
-    body_part = choose_from_list(BODY_PARTS, "Select body part:")
-    if body_part == "custom":
-        body_part = input("Enter custom body part: ").strip().lower().replace(" ", "_")
+    # --- Choose: use preset or build custom ---
+    print("\nAvailable presets:")
+    for i, name in enumerate(PRESET_NAMES, 1):
+        print(f"  {i}. {name}")
+    print(f"  {len(PRESET_NAMES) + 1}. custom (use master_template)")
 
-    # Skin tone
-    skin_tone = choose_from_list(SKIN_TONES, "Select skin tone:")
+    while True:
+        try:
+            choice = int(input("\nSelect option: ").strip())
+            if 1 <= choice <= len(PRESET_NAMES) + 1:
+                break
+            print(f"Enter a number between 1 and {len(PRESET_NAMES) + 1}.")
+        except ValueError:
+            print("Enter a valid number.")
 
-    # Imperfection
-    imperfection = choose_from_list(IMPERFECTIONS, "Select imperfection / skin detail:")
-    if imperfection == "custom":
-        imperfection = input("Describe the imperfection or detail: ").strip()
+    if choice <= len(PRESET_NAMES):
+        # Load preset and optionally override fields
+        preset_name = PRESET_NAMES[choice - 1]
+        preset_path = os.path.join(PRESETS_DIR, f"{preset_name}.json")
+        result = load_json(preset_path)
+        print(f"\nLoaded preset: {preset_name}")
+        print("Press Enter to keep preset values, or type to override.\n")
 
-    # Build prompt
-    result = build_prompt(body_part, skin_tone, imperfection)
+        body_part = ask("Body part", result["subject"]["body_part"])
+        skin_tone = ask("Skin tone", result["subject"]["skin_tone"])
+        imperfections_default = ", ".join(result["subject"]["imperfections"])
+        imperfections_raw = ask("Imperfections (comma-separated)", imperfections_default)
+        imperfections = [i.strip() for i in imperfections_raw.split(",") if i.strip()]
+    else:
+        # Build from master_template
+        template = load_json(MASTER_TEMPLATE_PATH)
+        print("\nBuilding custom prompt from master_template.json\n")
 
-    print("\n" + "=" * 60)
-    print("  GENERATED PROMPT")
-    print("=" * 60)
+        body_part = ask("Body part (e.g. ear / cheek / forehead / knuckles / neck / collarbone)")
+        skin_tone = ask("Skin tone (e.g. deep brown-black / warm medium brown / pale with pink undertones)")
+        imperfections_raw = ask("Imperfections, comma-separated (e.g. raised mole 4mm, healed scar 15mm)")
+        imperfections = [i.strip() for i in imperfections_raw.split(",") if i.strip()]
+
+        # Substitute placeholders in prompt string
+        imperfection_str = imperfections[0] if imperfections else "none"
+        prompt_text = (
+            template["prompt"]
+            .replace("[BODY_PART]", body_part)
+            .replace("[SKIN_TONE]", skin_tone)
+            .replace("[IMPERFECTION]", imperfection_str)
+        )
+
+        result = {
+            "model": template["model"],
+            "resolution": template["resolution"],
+            "subject": {
+                "body_part": body_part,
+                "skin_tone": skin_tone,
+                "imperfections": imperfections,
+            },
+            "prompt": prompt_text,
+            "negative_prompt": template["negative_prompt"],
+            "upscale": template["upscale"],
+        }
+
+    # If we loaded a preset, rebuild prompt with any overridden values
+    if choice <= len(PRESET_NAMES):
+        result["subject"]["body_part"] = body_part
+        result["subject"]["skin_tone"] = skin_tone
+        result["subject"]["imperfections"] = imperfections
+
+    # --- Output ---
     output = json.dumps(result, indent=2)
+    print("\n" + "=" * 60)
+    print("  READY-TO-USE PROMPT")
+    print("=" * 60)
     print(output)
 
     # Optionally save
     save = input("\nSave to file? (y/n): ").strip().lower()
     if save == "y":
-        filename = f"{body_part}_{skin_tone}_{imperfection[:20].replace(' ', '_')}.json"
+        safe_name = body_part.lower().replace(" ", "_").replace("/", "_")[:30]
+        filename = f"{safe_name}_prompt.json"
         filename = "".join(c for c in filename if c.isalnum() or c in ("_", "-", "."))
         with open(filename, "w") as f:
             f.write(output)
         print(f"Saved to {filename}")
 
-    print("\nWorkflow reminder:")
-    print("  1. InVideo AI   — generate base video or image")
-    print("  2. nano-banana-2 — run this JSON prompt for hyper-realistic still")
-    print("  3. Magnific AI  — upscale 4x with settings above")
-    print("  4. Kling 2.6    — animate the upscaled image")
+    print("\n--- Workflow Reminder ---")
+    print("1. InVideo AI       — source video or reference image")
+    print("2. Agents & Models  — refine / composite as needed")
+    print("3. nano-banana-2    — paste prompt above, generate 4K still")
+    print("4. Magnific AI      — Low preset, 2x, creativity -3, resemblance 3")
+    print("5. TakeOne Pro      — color grade / retouch if needed")
+    print("6. Kling 2.6        — animate the upscaled image")
 
 
 if __name__ == "__main__":

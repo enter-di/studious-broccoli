@@ -1,22 +1,21 @@
 {
   "model": "nano-banana-2",
-  "body_part": "bandaid",
-  "prompt": "Hyper-realistic close-up photograph of a bandaid applied to natural skin, 4K ultra-detailed, soft natural lighting, shot on Canon EOS R5 with 100mm macro lens, realistic adhesive texture on bandaid edges with slight skin lift, subtle skin redness and indentation around bandaid perimeter, visible skin pores and texture through semi-transparent bandaid pad, realistic fabric weave on bandaid surface, fine body hair bent under adhesive, photorealistic, cinematic",
-  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, airbrushed, clean perfect bandaid, fake, toy bandaid, unrealistic, blurry, low quality, watermark, text, signature, bloody wound visible",
-  "parameters": {
-    "width": 1024,
-    "height": 1024,
-    "steps": 50,
-    "cfg_scale": 7.5,
-    "sampler": "DPM++ 2M Karras"
+  "resolution": "4K",
+  "subject": {
+    "body_part": "pinky finger wrapped in fabric bandaid",
+    "skin_tone": "deep brown-black",
+    "imperfections": ["woven fabric bandaid wrapped around finger", "visible fingernail edge", "knuckle crease at base"]
   },
-  "magnific_upscale": {
-    "scale": 4,
-    "mode": "photo",
-    "creativity": 0.3,
-    "hdr": 0.4,
-    "resemblance": 0.9,
-    "fractality": 0.5
-  },
-  "notes": "Great for healthcare, first aid, or everyday life content. Animate with Kling 2.6 for bandaid application or peeling motion."
+  "prompt": "Extreme macro photograph of pinky finger wrapped in fabric bandaid. Deep brown-black skin. Small pinky finger with woven beige/tan fabric bandaid wrapped around the middle section, white gauze pad visible in center of bandaid, finger emerging from powder-blue fabric sleeve. Photorealistic, shot on medium format film. Raking side-top light at 45 degrees reveals every pore as a 3D crater with its own micro-shadow. Shallow depth of field — critical sharpness in the center, gentle optical falloff at edges. Visible: individual pore openings with depth, vellus peach fuzz catching sidelight, natural sebum sheen (uneven, concentrated on convex surfaces), subsurface color variation (veins, capillary flush, melanin gradients), micro-wrinkles between major features. Woven fabric bandaid wrapped around finger rendered with full physical accuracy — casting micro-shadow, distinct texture from surrounding skin. Skin fills 85% of frame. Fine organic film grain throughout. Zero digital sharpening — all sharpness is optical. Lifted blacks — shadow detail preserved inside every pore. Soft highlight rolloff — specular sheen never clips. No makeup, no retouching, no smoothing, no filters. The skin must look uncomfortably real — a dermatological study shot by a cinematographer.",
+  "negative_prompt": "airbrushed, smooth skin, uniform tone, beauty lighting, ring light, porcelain, digital sharpening halos, symmetrical pore patterns, CGI, plastic, silicone, flat lighting, text, logos, watermarks",
+  "upscale": {
+    "tool": "Magnific AI",
+    "preset": "Low",
+    "scale": "2x",
+    "creativity": -3,
+    "hdr": 0,
+    "resemblance": 3,
+    "fractality": 0,
+    "upscale_prompt": "Add micro pores, micro hairs and sharp skin texture."
+  }
 }

@@ -1,22 +1,21 @@
 {
   "model": "nano-banana-2",
-  "body_part": "neck_tattoo",
-  "prompt": "Hyper-realistic close-up photograph of a neck with a fresh black ink tattoo on natural skin, 4K ultra-detailed, soft directional studio lighting, shot on Canon EOS R5 with 85mm lens, visible healed skin texture around tattoo with slight raised ink lines, subtle skin redness near tattoo edges, realistic ink saturation with slight ink spread, fine neck hairs, skin pores and texture visible between tattoo lines, photorealistic, cinematic",
-  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, airbrushed, fake tattoo, temporary tattoo, sticker, overly bright ink, unrealistic, blurry, low quality, watermark, text overlay, signature",
-  "parameters": {
-    "width": 1024,
-    "height": 1024,
-    "steps": 50,
-    "cfg_scale": 7.5,
-    "sampler": "DPM++ 2M Karras"
+  "resolution": "4K",
+  "subject": {
+    "body_part": "neck and throat with tattoo",
+    "skin_tone": "deep brown-black",
+    "imperfections": ["black ink tattoo reading PUKE in capital letters across lower neck", "visible Adam's apple contour above", "tan button-up shirt collar at bottom", "fine neck stubble"]
   },
-  "magnific_upscale": {
-    "scale": 4,
-    "mode": "photo",
-    "creativity": 0.3,
-    "hdr": 0.5,
-    "resemblance": 0.85,
-    "fractality": 0.5
-  },
-  "notes": "Ideal for tattoo studio content, body art showcases, or lifestyle visuals. Animate with Kling 2.6 for subtle neck movement or pulse effect."
+  "prompt": "Extreme macro photograph of neck and throat with tattoo. Deep brown-black skin. Front of neck filling frame, black ink tattoo reading PUKE in capital serif letters across lower throat, Adam's apple visible at top, tan/beige button-up shirt collar with metal button visible at bottom edge, chin shadow at top of frame, visible pores and fine stubble across neck surface. Photorealistic, shot on medium format film. Raking side-top light at 45 degrees reveals every pore as a 3D crater with its own micro-shadow. Shallow depth of field — critical sharpness in the center, gentle optical falloff at edges. Visible: individual pore openings with depth, vellus peach fuzz catching sidelight, natural sebum sheen (uneven, concentrated on convex surfaces), subsurface color variation (veins, capillary flush, melanin gradients), micro-wrinkles between major features. Black ink tattoo rendered with full physical accuracy — casting micro-shadow, distinct texture from surrounding skin. Skin fills 85% of frame. Fine organic film grain throughout. Zero digital sharpening — all sharpness is optical. Lifted blacks — shadow detail preserved inside every pore. Soft highlight rolloff — specular sheen never clips. No makeup, no retouching, no smoothing, no filters. The skin must look uncomfortably real — a dermatological study shot by a cinematographer.",
+  "negative_prompt": "airbrushed, smooth skin, uniform tone, beauty lighting, ring light, porcelain, digital sharpening halos, symmetrical pore patterns, CGI, plastic, silicone, flat lighting, text, logos, watermarks",
+  "upscale": {
+    "tool": "Magnific AI",
+    "preset": "Low",
+    "scale": "2x",
+    "creativity": -3,
+    "hdr": 0,
+    "resemblance": 3,
+    "fractality": 0,
+    "upscale_prompt": "Add micro pores, micro hairs and sharp skin texture."
+  }
 }

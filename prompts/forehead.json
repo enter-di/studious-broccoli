@@ -1,22 +1,21 @@
 {
   "model": "nano-banana-2",
-  "body_part": "forehead",
-  "prompt": "Hyper-realistic close-up photograph of a human forehead with natural skin tone, 4K ultra-detailed, soft diffused frontal lighting, shot on Canon EOS R5 with 85mm lens, visible skin texture with open pores, fine expression lines, subtle sebaceous filaments, slight skin oiliness, faint vellus hair, realistic skin color variation across surface, photorealistic, cinematic depth of field",
-  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, perfectly smooth skin, airbrushed, heavily filtered, foundation or makeup, fake, unrealistic, blurry, low quality, watermark, text, signature",
-  "parameters": {
-    "width": 1024,
-    "height": 1024,
-    "steps": 50,
-    "cfg_scale": 7.5,
-    "sampler": "DPM++ 2M Karras"
+  "resolution": "4K",
+  "subject": {
+    "body_part": "forehead from hairline to eyebrows",
+    "skin_tone": "warm medium brown",
+    "imperfections": ["deep horizontal forehead wrinkles 3-4 lines", "buzz cut stubble at receding hairline", "visible pores across entire forehead", "eyebrow tops visible at bottom edge"]
   },
-  "magnific_upscale": {
-    "scale": 4,
-    "mode": "photo",
-    "creativity": 0.3,
-    "hdr": 0.5,
-    "resemblance": 0.9,
-    "fractality": 0.5
-  },
-  "notes": "Great for skincare content, dermatology visuals, and before/after comparisons. Animate with Kling 2.6 for subtle sweat or serum absorption effects."
+  "prompt": "Extreme macro photograph of forehead from hairline to eyebrows. Warm medium brown skin. Full forehead filling frame with 3-4 deep horizontal wrinkle lines, short buzz cut stubble visible at top hairline edge, thick black eyebrow tops visible at bottom of frame, dense visible pores across entire surface. Photorealistic, shot on medium format film. Raking side-top light at 45 degrees reveals every pore as a 3D crater with its own micro-shadow. Shallow depth of field — critical sharpness in the center, gentle optical falloff at edges. Visible: individual pore openings with depth, vellus peach fuzz catching sidelight, natural sebum sheen (uneven, concentrated on convex surfaces), subsurface color variation (veins, capillary flush, melanin gradients), micro-wrinkles between major features. Deep horizontal forehead wrinkles 3-4 lines rendered with full physical accuracy — casting micro-shadow, distinct texture from surrounding skin. Skin fills 85% of frame. Fine organic film grain throughout. Zero digital sharpening — all sharpness is optical. Lifted blacks — shadow detail preserved inside every pore. Soft highlight rolloff — specular sheen never clips. No makeup, no retouching, no smoothing, no filters. The skin must look uncomfortably real — a dermatological study shot by a cinematographer.",
+  "negative_prompt": "airbrushed, smooth skin, uniform tone, beauty lighting, ring light, porcelain, digital sharpening halos, symmetrical pore patterns, CGI, plastic, silicone, flat lighting, text, logos, watermarks",
+  "upscale": {
+    "tool": "Magnific AI",
+    "preset": "Low",
+    "scale": "2x",
+    "creativity": -3,
+    "hdr": 0,
+    "resemblance": 3,
+    "fractality": 0,
+    "upscale_prompt": "Add micro pores, micro hairs and sharp skin texture."
+  }
 }

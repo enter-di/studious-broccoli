@@ -1,22 +1,21 @@
 {
   "model": "nano-banana-2",
-  "body_part": "eye",
-  "prompt": "Hyper-realistic extreme close-up photograph of a human eye, natural skin tone, 4K ultra-detailed, soft natural catchlight in iris, shot on Canon EOS R5 with 100mm macro lens, detailed iris texture with radial fibers and subtle coloration, visible sclera blood vessels, realistic eyelashes with natural curl and spacing, fine skin texture on eyelid with visible pores, slight under-eye texture, photorealistic, cinematic depth of field",
-  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, fake lashes, heavy eye makeup, eyeliner, mascara, colored contacts, airbrushed, overly edited, fake, unrealistic, blurry, low quality, watermark, text, signature",
-  "parameters": {
-    "width": 1024,
-    "height": 1024,
-    "steps": 50,
-    "cfg_scale": 7.5,
-    "sampler": "DPM++ 2M Karras"
+  "resolution": "4K",
+  "subject": {
+    "body_part": "single eye extreme close-up",
+    "skin_tone": "deep brown-black with olive-green color cast",
+    "imperfections": ["fine under-eye texture", "natural eyelid crease", "sparse short eyelashes"]
   },
-  "magnific_upscale": {
-    "scale": 4,
-    "mode": "photo",
-    "creativity": 0.3,
-    "hdr": 0.6,
-    "resemblance": 0.9,
-    "fractality": 0.5
-  },
-  "notes": "Perfect for eye care, contact lens, or beauty content. Use Kling 2.6 to animate blinking, eye movement, or tear formation."
+  "prompt": "Extreme macro photograph of single eye extreme close-up. Deep brown-black with olive-green color cast skin. Single eye filling frame, dark brown iris with visible radial fibers and light reflection, white sclera with subtle cream tone, short natural eyelashes, smooth eyelid with fine crease, surrounding orbital skin with visible pore texture. Photorealistic, shot on medium format film. Raking side-top light at 45 degrees reveals every pore as a 3D crater with its own micro-shadow. Shallow depth of field — critical sharpness in the center, gentle optical falloff at edges. Visible: individual pore openings with depth, vellus peach fuzz catching sidelight, natural sebum sheen (uneven, concentrated on convex surfaces), subsurface color variation (veins, capillary flush, melanin gradients), micro-wrinkles between major features. Fine under-eye texture rendered with full physical accuracy — casting micro-shadow, distinct texture from surrounding skin. Skin fills 85% of frame. Fine organic film grain throughout. Zero digital sharpening — all sharpness is optical. Lifted blacks — shadow detail preserved inside every pore. Soft highlight rolloff — specular sheen never clips. No makeup, no retouching, no smoothing, no filters. The skin must look uncomfortably real — a dermatological study shot by a cinematographer.",
+  "negative_prompt": "airbrushed, smooth skin, uniform tone, beauty lighting, ring light, porcelain, digital sharpening halos, symmetrical pore patterns, CGI, plastic, silicone, flat lighting, text, logos, watermarks",
+  "upscale": {
+    "tool": "Magnific AI",
+    "preset": "Low",
+    "scale": "2x",
+    "creativity": -3,
+    "hdr": 0,
+    "resemblance": 3,
+    "fractality": 0,
+    "upscale_prompt": "Add micro pores, micro hairs and sharp skin texture."
+  }
 }

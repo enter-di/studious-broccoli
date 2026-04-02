@@ -1,22 +1,21 @@
 {
   "model": "nano-banana-2",
-  "body_part": "lips",
-  "prompt": "Hyper-realistic extreme close-up photograph of human lips, natural skin tone, slightly parted, 4K ultra-detailed, warm soft front lighting, shot on Canon EOS R5 with 100mm macro lens, visible lip texture with fine vertical lip lines, subtle moisture on lower lip, realistic lip color gradient from pink center to natural skin edge, tiny hairs above upper lip, photorealistic, cinematic",
-  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic lips, lip filler, overly plump, airbrushed, lipstick, gloss, makeup, fake, unrealistic, blurry, low quality, watermark, text, signature",
-  "parameters": {
-    "width": 1024,
-    "height": 1024,
-    "steps": 50,
-    "cfg_scale": 7.5,
-    "sampler": "DPM++ 2M Karras"
+  "resolution": "4K",
+  "subject": {
+    "body_part": "lips and chin area",
+    "skin_tone": "pale beige with pink undertones",
+    "imperfections": ["vertical lip lines on both lips", "subtle chin cleft shadow", "fine vellus hair on chin and upper lip area", "natural lip color gradient pink to beige"]
   },
-  "magnific_upscale": {
-    "scale": 4,
-    "mode": "photo",
-    "creativity": 0.35,
-    "hdr": 0.5,
-    "resemblance": 0.9,
-    "fractality": 0.5
-  },
-  "notes": "Ideal for lip care, beauty, or ASMR content. Animate with Kling 2.6 for subtle lip movement, breathing, or product application."
+  "prompt": "Extreme macro photograph of lips and chin area. Pale beige with pink undertones skin. Closed lips filling upper portion of frame with visible vertical lip texture lines, pink-beige natural lip color, chin below with subtle cleft shadow, fine vellus peach fuzz visible on chin and around mouth, muted sage-green color cast over entire image. Photorealistic, shot on medium format film. Raking side-top light at 45 degrees reveals every pore as a 3D crater with its own micro-shadow. Shallow depth of field — critical sharpness in the center, gentle optical falloff at edges. Visible: individual pore openings with depth, vellus peach fuzz catching sidelight, natural sebum sheen (uneven, concentrated on convex surfaces), subsurface color variation (veins, capillary flush, melanin gradients), micro-wrinkles between major features. Vertical lip lines on both lips rendered with full physical accuracy — casting micro-shadow, distinct texture from surrounding skin. Skin fills 85% of frame. Fine organic film grain throughout. Zero digital sharpening — all sharpness is optical. Lifted blacks — shadow detail preserved inside every pore. Soft highlight rolloff — specular sheen never clips. No makeup, no retouching, no smoothing, no filters. The skin must look uncomfortably real — a dermatological study shot by a cinematographer.",
+  "negative_prompt": "airbrushed, smooth skin, uniform tone, beauty lighting, ring light, porcelain, digital sharpening halos, symmetrical pore patterns, CGI, plastic, silicone, flat lighting, text, logos, watermarks",
+  "upscale": {
+    "tool": "Magnific AI",
+    "preset": "Low",
+    "scale": "2x",
+    "creativity": -3,
+    "hdr": 0,
+    "resemblance": 3,
+    "fractality": 0,
+    "upscale_prompt": "Add micro pores, micro hairs and sharp skin texture."
+  }
 }
