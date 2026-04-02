@@ -1,0 +1,22 @@
+{
+  "model": "nano-banana-2",
+  "body_part": "neck_tattoo",
+  "prompt": "Hyper-realistic close-up photograph of a neck with a fresh black ink tattoo on natural skin, 4K ultra-detailed, soft directional studio lighting, shot on Canon EOS R5 with 85mm lens, visible healed skin texture around tattoo with slight raised ink lines, subtle skin redness near tattoo edges, realistic ink saturation with slight ink spread, fine neck hairs, skin pores and texture visible between tattoo lines, photorealistic, cinematic",
+  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, airbrushed, fake tattoo, temporary tattoo, sticker, overly bright ink, unrealistic, blurry, low quality, watermark, text overlay, signature",
+  "parameters": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "cfg_scale": 7.5,
+    "sampler": "DPM++ 2M Karras"
+  },
+  "magnific_upscale": {
+    "scale": 4,
+    "mode": "photo",
+    "creativity": 0.3,
+    "hdr": 0.5,
+    "resemblance": 0.85,
+    "fractality": 0.5
+  },
+  "notes": "Ideal for tattoo studio content, body art showcases, or lifestyle visuals. Animate with Kling 2.6 for subtle neck movement or pulse effect."
+}

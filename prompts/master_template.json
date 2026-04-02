@@ -1,0 +1,25 @@
+{
+  "model": "nano-banana-2",
+  "prompt": "Hyper-realistic close-up photograph of a {BODY_PART} with {SKIN_TONE} skin tone, showing {IMPERFECTION}, 4K ultra-detailed, natural studio lighting, shot on Canon EOS R5 with 100mm macro lens, photorealistic skin texture with visible pores, fine hairs, and subtle color variation, cinematic depth of field",
+  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, smooth skin, airbrushed, overly edited, makeup, fake, unrealistic, blurry, low quality, watermark, text, signature",
+  "parameters": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "cfg_scale": 7.5,
+    "sampler": "DPM++ 2M Karras"
+  },
+  "magnific_upscale": {
+    "scale": 4,
+    "mode": "photo",
+    "creativity": 0.3,
+    "hdr": 0.5,
+    "resemblance": 0.9,
+    "fractality": 0.5
+  },
+  "placeholders": {
+    "BODY_PART": "e.g. ear, forehead, lips, eye, neck, arm",
+    "SKIN_TONE": "e.g. fair, medium, olive, tan, dark, deep",
+    "IMPERFECTION": "e.g. fine wrinkles, pores, freckles, stubble, dry skin, texture"
+  }
+}

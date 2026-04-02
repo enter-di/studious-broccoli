@@ -1,0 +1,6 @@
+# No external dependencies required — uses Python standard library only.
+# Python 3.8+ recommended.
+
+# Optional: install these if you want to extend the CLI with API integrations
+# requests>=2.31.0
+# python-dotenv>=1.0.0

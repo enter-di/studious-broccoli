@@ -1,0 +1,22 @@
+{
+  "model": "nano-banana-2",
+  "body_part": "forehead",
+  "prompt": "Hyper-realistic close-up photograph of a human forehead with natural skin tone, 4K ultra-detailed, soft diffused frontal lighting, shot on Canon EOS R5 with 85mm lens, visible skin texture with open pores, fine expression lines, subtle sebaceous filaments, slight skin oiliness, faint vellus hair, realistic skin color variation across surface, photorealistic, cinematic depth of field",
+  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, perfectly smooth skin, airbrushed, heavily filtered, foundation or makeup, fake, unrealistic, blurry, low quality, watermark, text, signature",
+  "parameters": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "cfg_scale": 7.5,
+    "sampler": "DPM++ 2M Karras"
+  },
+  "magnific_upscale": {
+    "scale": 4,
+    "mode": "photo",
+    "creativity": 0.3,
+    "hdr": 0.5,
+    "resemblance": 0.9,
+    "fractality": 0.5
+  },
+  "notes": "Great for skincare content, dermatology visuals, and before/after comparisons. Animate with Kling 2.6 for subtle sweat or serum absorption effects."
+}

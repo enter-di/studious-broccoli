@@ -1,0 +1,22 @@
+{
+  "model": "nano-banana-2",
+  "body_part": "eye",
+  "prompt": "Hyper-realistic extreme close-up photograph of a human eye, natural skin tone, 4K ultra-detailed, soft natural catchlight in iris, shot on Canon EOS R5 with 100mm macro lens, detailed iris texture with radial fibers and subtle coloration, visible sclera blood vessels, realistic eyelashes with natural curl and spacing, fine skin texture on eyelid with visible pores, slight under-eye texture, photorealistic, cinematic depth of field",
+  "negative_prompt": "cartoon, illustration, painting, drawing, anime, cgi, 3d render, plastic skin, fake lashes, heavy eye makeup, eyeliner, mascara, colored contacts, airbrushed, overly edited, fake, unrealistic, blurry, low quality, watermark, text, signature",
+  "parameters": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "cfg_scale": 7.5,
+    "sampler": "DPM++ 2M Karras"
+  },
+  "magnific_upscale": {
+    "scale": 4,
+    "mode": "photo",
+    "creativity": 0.3,
+    "hdr": 0.6,
+    "resemblance": 0.9,
+    "fractality": 0.5
+  },
+  "notes": "Perfect for eye care, contact lens, or beauty content. Use Kling 2.6 to animate blinking, eye movement, or tear formation."
+}
